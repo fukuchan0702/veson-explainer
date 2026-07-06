@@ -1,0 +1,541 @@
+<style>
+  :root {
+    --chart-navy: #0F2A43;
+    --harbor: #1E5A8A;
+    --harbor-soft: #E6EEF4;
+    --paper: #F5F7F9;
+    --paper-2: #EDF1F4;
+    --ink: #16232E;
+    --ink-soft: #4A5B68;
+    --line: #D4DCE3;
+    --brass: #B08432;
+    --alert: #C0392B;
+    --alert-soft: #F6E4E1;
+    --good: #2E7D5B;
+  }
+
+  * { box-sizing: border-box; }
+
+  .doc {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---- Masthead ---- */
+  .masthead {
+    background: var(--chart-navy);
+    color: #fff;
+    margin: 0 -24px 40px;
+    padding: 40px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::after {
+    /* faint chart-latitude lines */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 44px);
+    pointer-events: none;
+  }
+  .masthead .inner { max-width: 880px; margin: 0 auto; position: relative; }
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8FB4D0;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .masthead h1 {
+    font-size: clamp(26px, 4.4vw, 38px);
+    line-height: 1.18;
+    margin: 0 0 12px;
+    font-weight: 700;
+    text-wrap: balance;
+    letter-spacing: -.01em;
+  }
+  .masthead .lede {
+    font-size: 16.5px;
+    color: #CBD9E4;
+    max-width: 62ch;
+    margin: 0;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #A9C2D6;
+  }
+  .meta-row b { color: #fff; font-weight: 600; }
+
+  /* ---- Section scaffolding ---- */
+  section { margin-top: 52px; }
+  .sec-label {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .sec-num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--harbor);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+  .sec-sub { color: var(--ink-soft); margin: 4px 0 24px; font-size: 15px; }
+
+  .callout {
+    background: var(--harbor-soft);
+    border-left: 3px solid var(--harbor);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14.5px;
+    margin: 22px 0 0;
+  }
+  .callout b { color: var(--chart-navy); }
+
+  /* ---- Platform stack diagram ---- */
+  .stack { margin-top: 8px; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pillar {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--harbor);
+    border-radius: 8px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pillar .tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--harbor);
+    font-weight: 600;
+  }
+  .pillar h3 { margin: 0; font-size: 17px; }
+  .pillar .kicker { font-size: 12.5px; color: var(--ink-soft); font-style: italic; margin: -4px 0 4px; }
+  .pillar p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  .connector {
+    text-align: center;
+    color: var(--line);
+    font-size: 20px;
+    line-height: 1;
+    margin: 10px 0;
+    letter-spacing: 12px;
+  }
+
+  .base {
+    background: var(--chart-navy);
+    color: #fff;
+    border-radius: 8px;
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .base .badge {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: .1em;
+    background: rgba(255,255,255,.12);
+    color: #CFE0EC;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .base h3 { margin: 0; font-size: 18px; color: #fff; }
+  .base p { margin: 3px 0 0; font-size: 13.5px; color: #B9CDDC; max-width: 60ch; }
+
+  .stack-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 12px;
+  }
+
+  /* ---- Module spec table ---- */
+  .table-scroll { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; background: #fff; }
+  thead th {
+    background: var(--paper-2);
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  tbody td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  td .mod { font-weight: 700; color: var(--chart-navy); }
+  td .plain { color: var(--ink-soft); font-size: 12.5px; display: block; margin-top: 2px; }
+  .price-free { color: var(--good); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .price-paid { color: var(--brass); font-weight: 600; }
+
+  /* ---- Pricing strip ---- */
+  .pricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .price-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .price-card.free { border-top: 3px solid var(--good); }
+  .price-card.paid { border-top: 3px solid var(--brass); }
+  .price-card .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .price-card .head strong { font-size: 15px; }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: .03em;
+  }
+  .pill.free { background: #E2F1EA; color: var(--good); }
+  .pill.paid { background: #F4EBD8; color: var(--brass); }
+  .price-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .price-card li { margin: 5px 0; }
+  .price-card .num { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+  /* ---- Customer ---- */
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .who .chip {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 13.5px;
+    color: var(--chart-navy);
+    font-weight: 500;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat .n { font-size: 26px; font-weight: 700; color: var(--harbor); font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat .l { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+
+  /* ---- Funetaro fit ---- */
+  .fit-head {
+    background: var(--chart-navy);
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+    padding: 16px 20px;
+  }
+  .fit-head h2 { color: #fff; font-size: 20px; }
+  .fit-head p { margin: 4px 0 0; color: #B9CDDC; font-size: 13.5px; }
+  .fit-body {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 4px 0;
+  }
+  .fit-row {
+    display: grid;
+    grid-template-columns: 148px 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fit-row:last-child { border-bottom: none; }
+  .fit-row > div { padding: 14px 18px; }
+  .fit-row .axis { font-weight: 600; color: var(--chart-navy); font-size: 13.5px; background: var(--paper); }
+  .fit-row .veson { font-size: 13.5px; color: var(--ink-soft); border-left: 1px solid var(--line); }
+  .fit-row .fune { font-size: 13.5px; color: var(--ink); border-left: 1px solid var(--line); background: var(--harbor-soft); }
+  .fit-legend { display: flex; gap: 18px; margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); flex-wrap: wrap; }
+  .fit-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  .threat {
+    margin-top: 20px;
+    background: var(--alert-soft);
+    border-left: 3px solid var(--alert);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+  .threat b { color: var(--alert); }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--harbor); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .src { margin-top: 8px; line-height: 1.9; }
+
+  .term {
+    border-bottom: 1px dotted var(--harbor);
+    cursor: help;
+  }
+
+  @media (max-width: 620px) {
+    .pillars { grid-template-columns: 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .fit-row { grid-template-columns: 1fr; }
+    .fit-row .veson, .fit-row .fune { border-left: none; border-top: 1px solid var(--line); }
+    .fit-row .axis { background: var(--chart-navy); color: #fff; }
+  }
+</style>
+
+<div class="doc">
+  <div class="masthead">
+    <div class="inner">
+      <p class="eyebrow">競合ウォッチ ／ 橋本さん共有メモ ・ 2026-07-06</p>
+      <h1>Veson Platform とは何か</h1>
+      <p class="lede">海運ソフト最大手のVeson Nauticalが、バラバラだった製品群を1つのAIプラットフォームに統合して再ローンチ（2026-06-30）。船太郎のコア領域に重なる部分があるため、まず「何ができるサービスなのか」を正確に押さえる。</p>
+      <div class="meta-row">
+        <span><b>発表</b> 2026年6月30日</span>
+        <span><b>提供元</b> Veson Nautical（米・海運ソフト最大手）</span>
+        <span><b>規模</b> 100か国超 / 2,400組織 / 38,000ユーザー超</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 0. まず前提 -->
+    <section style="margin-top:8px;">
+      <div class="sec-label"><span class="sec-num">00</span><h2>そもそもVesonとは（前提）</h2></div>
+      <p class="sec-sub">非海運の人向けに、登場人物を先に整理します。</p>
+      <p style="margin:0;font-size:15px;">
+        海運の商売は「船を動かして貨物を運び、その運賃・費用・契約を管理する」仕事です。Vesonはその<strong>契約・運賃・運航の管理システム</strong>を作っている会社で、看板製品が
+        <span class="term" title="Integrated Maritime Operations System＝運航・契約・費用を一元管理する業界標準の基幹システム">IMOS</span>。
+        海運会社にとっての「会計ソフト＋業務システム」のような、業務の土台になる存在です。世界の名だたる船会社・トレーダーが使っており、<strong>業界の事実上の標準</strong>になっています。
+      </p>
+      <div class="callout">
+        <b>今回のニュースの本質：</b>Vesonがそのバラ売り製品（基幹システム・AIアシスタント・メールツール・データ販売）を<strong>1枚のAIプラットフォームに束ね直した</strong>こと。とくに「メールをAIで自動整理する機能」を既存顧客に<strong>無料</strong>で配り始めた点が、船太郎と関係します。
+      </div>
+    </section>
+
+    <!-- 1. 構造 -->
+    <section>
+      <div class="sec-label"><span class="sec-num">01</span><h2>プラットフォームの構造</h2></div>
+      <p class="sec-sub">土台のIMOSの上に、3本柱（CoCaptain / Insights / Connect）が乗る形。</p>
+
+      <div class="stack">
+        <div class="pillars">
+          <div class="pillar">
+            <span class="tag">柱① CoCaptain</span>
+            <h3>AIアシスタント</h3>
+            <p class="kicker">“AI that knows your business”</p>
+            <p>システム内のデータに<strong>自然言語のチャットで質問できる</strong>AI。「この船の過去の入港履歴は？」「この取引相手の実績は？」と聞くと答え、分析やデータ更新まで会話で完結。もとはクレーム対応用だったのを全体に拡張。</p>
+          </div>
+          <div class="pillar">
+            <span class="tag">柱② Insights</span>
+            <h3>データ販売</h3>
+            <p class="kicker">“The trade, brought into context”</p>
+            <p><strong>船のデータ</strong>（Vessel Insights：65,000隻超・300項目超）と<strong>燃料価格予測</strong>（Bunker Insights：1,300港超の日次予測）。外部データを取り込んで意思決定の材料にする。ここは有償。</p>
+          </div>
+          <div class="pillar">
+            <span class="tag">柱③ Connect</span>
+            <h3>メール（Veson Mail）</h3>
+            <p class="kicker">“Maritime mail and collaboration”</p>
+            <p>受信メールをAIが<strong>自動で分類・タグ付け・整理</strong>し、メールの中の商用情報（運賃・条件など）をシステムに取り込む。<strong>ここが船太郎と最も重なる。</strong></p>
+          </div>
+        </div>
+
+        <div class="connector" aria-hidden="true">• • •</div>
+
+        <div class="base">
+          <span class="badge">土台 / IMOS</span>
+          <div>
+            <h3>Integrated Maritime Operations System</h3>
+            <p>契約・フレイト（運賃）管理・航海・運航を一元管理する、業界標準の基幹システム。今回のAI群はすべてこの上に乗り、IMOSに溜まったデータを使って動く。</p>
+          </div>
+        </div>
+
+        <p class="stack-note">＝ すべては「IMOSをすでに使っている顧客」を前提に組まれている。この一点が後半の競合分析の鍵になります。</p>
+      </div>
+    </section>
+
+    <!-- 2. モジュール表 -->
+    <section>
+      <div class="sec-label"><span class="sec-num">02</span><h2>各モジュールの機能一覧</h2></div>
+      <p class="sec-sub">「何をするか」と「有料か無料か」を1枚に。</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>モジュール</th><th>何をするか</th><th>データ規模</th><th>価格</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mod">IMOS</span><span class="plain">基幹システム（土台）</span></td>
+              <td>契約・運賃・航海・運航の一元管理。AIを深く組み込み済み。</td>
+              <td>—</td>
+              <td>既存の基盤</td>
+            </tr>
+            <tr>
+              <td><span class="mod">CoCaptain</span><span class="plain">AIチャット</span></td>
+              <td>航海データ・過去入港履歴・取引相手を自然言語で照会。分析・更新まで会話で完結。</td>
+              <td>—</td>
+              <td><span class="price-free">無料</span><span class="plain">IMOS顧客は追加費用なし</span></td>
+            </tr>
+            <tr>
+              <td><span class="mod">Veson Mail</span><span class="plain">メール自動整理</span></td>
+              <td>メールをAIが自動分類・タグ付け・整理し、商用情報をシステムに取り込む。</td>
+              <td>—</td>
+              <td><span class="price-free">無料〜</span><span class="plain">100万通まで無料・人数無制限／超過は有償</span></td>
+            </tr>
+            <tr>
+              <td><span class="mod">Vessel Insights</span><span class="plain">船データ販売</span></td>
+              <td>外部の船舶データを統合提供（VesselsValue / Q88 / Shipfix由来）。</td>
+              <td><span style="font-variant-numeric:tabular-nums;">65,000隻超<br>300項目超</span></td>
+              <td><span class="price-paid">有償</span></td>
+            </tr>
+            <tr>
+              <td><span class="mod">Bunker Insights</span><span class="plain">燃料価格予測</span></td>
+              <td>数十万件の燃料取引で学習した日次の燃料価格予測。</td>
+              <td><span style="font-variant-numeric:tabular-nums;">1,300港超</span></td>
+              <td><span class="price-paid">有償</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 価格 -->
+    <section>
+      <div class="sec-label"><span class="sec-num">03</span><h2>課金モデル：無料で配るところ／売るところ</h2></div>
+      <p class="sec-sub">「AIとメール整理はタダ、データは有償」という設計。狙いは既存IMOS顧客の囲い込み強化。</p>
+      <div class="pricing">
+        <div class="price-card free">
+          <div class="head"><strong>無料（既存IMOS顧客向け）</strong><span class="pill free">FREE</span></div>
+          <ul>
+            <li><strong>コア（IMOS＋CoCaptain）</strong>：追加費用ゼロ、申請すれば即利用可</li>
+            <li><strong>Veson Mail</strong>：<span class="num">100万通</span>まで無料、<strong>ユーザー数は無制限</strong></li>
+          </ul>
+        </div>
+        <div class="price-card paid">
+          <div class="head"><strong>有償（買い切り／購入型）</strong><span class="pill paid">PAID</span></div>
+          <ul>
+            <li><strong>Vessel Insights</strong>：船舶データ</li>
+            <li><strong>Bunker Insights</strong>：燃料価格予測</li>
+            <li>Veson Mailの<strong>100万通超</strong>の上位ティア</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <b>読み解き：</b>Vesonはメール整理を単体で売っていない。IMOSという基幹システムに顧客を留めるための<strong>“おまけ”として無料投下</strong>している。つまり「メールをAIで分類・取り込みする」こと自体が、大手では<strong>無料の標準機能</strong>になりつつある。
+      </div>
+    </section>
+
+    <!-- 4. 顧客 -->
+    <section>
+      <div class="sec-label"><span class="sec-num">04</span><h2>顧客対象</h2></div>
+      <p class="sec-sub">主ターゲットは「すでにIMOSを入れている」大手寄りの海運プレイヤー。</p>
+      <div class="who">
+        <span class="chip">船主（Owner）</span>
+        <span class="chip">オペレーター（運航会社）</span>
+        <span class="chip">チャーター＝用船者</span>
+        <span class="chip">商品トレーダー</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">100+</div><div class="l">導入国</div></div>
+        <div class="stat"><div class="n">2,400</div><div class="l">導入組織</div></div>
+        <div class="stat"><div class="n">38,000+</div><div class="l">ユーザー</div></div>
+      </div>
+      <div class="callout">
+        <b>重要：</b>「メールが無料」なのは<strong>IMOSを導入済みの顧客だけ</strong>。IMOSを入れていない会社には1円も届かない。ここが船太郎の狙う層との分かれ目。
+      </div>
+    </section>
+
+    <!-- 5. 船太郎との関係 -->
+    <section>
+      <div class="fit-head">
+        <h2>船太郎との棲み分け</h2>
+        <p>同じ「メール×AI」でも、狙う顧客と踏み込む深さが違う。青い列が船太郎の陣地。</p>
+      </div>
+      <div class="fit-body">
+        <div class="fit-row">
+          <div class="axis">対象顧客</div>
+          <div class="veson"><strong>Veson</strong>：IMOS導入済みの大手・チャーター・トレーダー</div>
+          <div class="fune"><strong>船太郎</strong>：自社管理・外航・中小・日本語の船主（＝IMOS未導入層）</div>
+        </div>
+        <div class="fit-row">
+          <div class="axis">踏み込む深さ</div>
+          <div class="veson"><strong>Veson</strong>：メールを分類・タグ付け・整理（＝入口の整流まで）</div>
+          <div class="fune"><strong>船太郎</strong>：生メールから船別の暗黙知・過去の判断を台帳化（SoR化）して引き当てる</div>
+        </div>
+        <div class="fit-row">
+          <div class="axis">言語・様式</div>
+          <div class="veson"><strong>Veson</strong>：英語・標準化された構造データ前提</div>
+          <div class="fune"><strong>船太郎</strong>：日本語メール・船ごとにバラバラな様式（Noon Report様式差など）に適合</div>
+        </div>
+      </div>
+      <div class="fit-legend">
+        <span><span class="sw" style="background:var(--harbor-soft);border:1px solid var(--line);"></span> 船太郎の陣地</span>
+        <span><span class="sw" style="background:#fff;border:1px solid var(--line);"></span> Vesonの陣地</span>
+      </div>
+
+      <div class="threat">
+        <b>脅威として正直に：</b>「顧客層が違うから安全」は短期的にしか正しくない。Vesonが無料メール機能で中小まで裾野を広げる（フリーミアムで降りてくる）可能性は十分ある。加えて<strong>フェニックス自身がIMOSを検討・導入したら、CoCaptainが過去検索を無料で提供してしまう</strong>。→ まずフェニックスのシステム利用実態（IMOSの有無）を確認するのが最優先。
+      </div>
+    </section>
+
+    <footer>
+      作成：福田（船太郎）／ 橋本さん共有用。数値・機能はすべて下記一次ソースに基づく。
+      <div class="src">
+        出典：
+        <a href="https://veson.com/news/veson-nautical-introduces-unified-platform/">Veson公式プレスリリース</a> ・
+        <a href="https://splash247.com/veson-unifies-maritime-software-suite-with-ai-powered-platform-launch/">Splash247</a> ・
+        <a href="https://smartmaritimenetwork.com/2026/06/30/veson-integrates-software-offerings-under-ai-umbrella/">Smart Maritime Network</a> ・
+        <a href="https://www.marinelink.com/news/veson-nautical-launches-aipowered-540761">MarineLink</a>
+      </div>
+    </footer>
+
+  </div>
+</div>
